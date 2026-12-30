@@ -53,7 +53,10 @@
   .hero-ready canvas { opacity: 1; }
   .hero-failed { background: #0a0b0f url("/hero.webp") right bottom / auto 420px no-repeat; }
   .hero-shade { position: absolute; right: 0; bottom: 0; left: 0; height: 420px; pointer-events: none; background: linear-gradient(to bottom, #0a0b0f 8%, rgb(10 11 15 / 0) 30%), linear-gradient(to top, var(--color-bg), rgb(10 11 15 / 0) 20%); }
-  .hero-text { position: relative; padding-top: 112px; pointer-events: none; }
+  /* Same fade as the canvas. The animation shows the text even if the scripts never load. */
+  .hero-text { position: relative; padding-top: 112px; pointer-events: none; opacity: 0; transition: opacity 0.6s var(--ease-out); animation: hero-safety 0.6s 4s forwards; }
+  .hero-shown .hero-text { opacity: 1; animation: none; }
+  @media (scripting: none) { .hero-text { opacity: 1; animation: none; } }
   .hero-text a { pointer-events: auto; }
   @media (min-width: 900px) {
     .hero { height: 100svh; min-height: 620px; max-height: 1100px; padding-bottom: 0; }
@@ -89,6 +92,7 @@
   .wire { fill: none; stroke: var(--color-accent); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 16 34; animation: flow 1.8s linear infinite; }
 }
 
+@keyframes hero-safety { to { opacity: 1; } }
 @keyframes flow { to { stroke-dashoffset: -50; } }
 @keyframes ring1 { 0% { transform: scale(0.2); opacity: 0; } 8%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
 @keyframes ring2 { 0%, 25% { transform: scale(0.55); opacity: 0; } 34%, 92% { transform: none; opacity: 1; } 100% { opacity: 0; } }
