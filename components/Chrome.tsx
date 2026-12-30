@@ -20,14 +20,7 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="wrap mt-24 md:mt-32">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-line py-8 text-sm text-muted">
-      <span>{me.name}, Islamabad</span>
-      <div className="flex gap-6">
-        <a className="link-quiet" href={me.github}>GitHub</a>
-        <a className="link-quiet" href={me.linkedin}>LinkedIn</a>
-        <a className="link-quiet" href={`mailto:${me.email}`}>Email</a>
-      </div>
-      </div>
+      <p className="border-t border-line py-8 text-sm text-muted">{me.name}, Islamabad</p>
     </footer>
   );
 }
