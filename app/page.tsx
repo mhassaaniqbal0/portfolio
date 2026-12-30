@@ -106,15 +106,23 @@ export default function Home() {
             </Stop>
 
             <Stop id="contact" title="Get in touch">
-              <p className="mt-4 max-w-[52ch] text-second">I’m looking for a developer role. Email is the quickest way to reach me</p>
-              <p className="mt-8">
-                <a className="link text-xl font-medium [overflow-wrap:anywhere] md:text-3xl" href={`mailto:${me.email}`}>{me.email}</a>
-              </p>
-              <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3 text-base">
-                <a className="link" href={me.linkedin}>LinkedIn</a>
-                <a className="link" href={me.github}>GitHub</a>
-                <a className="link" href={me.cv} download>Download CV</a>
+              <p className="mt-4 max-w-[52ch] text-second">I’m looking for a developer role. WhatsApp is the quickest way to reach me</p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a className="button button-main" href={me.whatsapp}>Contact on WhatsApp</a>
+                <a className="button button-side" href={me.cv} download>Download CV</a>
               </div>
+              <dl className="mt-12">
+                {[
+                  ["Email", me.email, `mailto:${me.email}`],
+                  ["LinkedIn", "hassaan-iqbal0", me.linkedin],
+                  ["GitHub", "mhassaaniqbal0", me.github],
+                ].map(([term, text, href]) => (
+                  <div key={term} className="grid grid-cols-[72px_1fr] gap-x-4 border-t border-line py-4 md:grid-cols-[240px_1fr] md:gap-x-8">
+                    <dt className="text-base text-muted">{term}</dt>
+                    <dd className="text-base md:text-[17px]"><a className="link" href={href}>{text}</a></dd>
+                  </div>
+                ))}
+              </dl>
             </Stop>
           </div>
         </div>

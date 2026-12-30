@@ -5,6 +5,7 @@ import shopResults from "@/public/shots/shop-results.png";
 export const me = {
   name: "Hassaan Iqbal",
   email: "mhassaaniqbal0@gmail.com",
+  whatsapp: "https://wa.me/923095276595",
   github: "https://github.com/mhassaaniqbal0",
   linkedin: "https://www.linkedin.com/in/hassaan-iqbal0",
   cv: "/Hassaan-Iqbal-CV.pdf",
