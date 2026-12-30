@@ -14,7 +14,14 @@ export const generateStaticParams = () => projects.map(({ slug }) => ({ slug }))
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const project = projects.find((p) => p.slug === slug);
-  return { title: project?.name, description: project?.line };
+  if (!project) return {};
+  const title = `${project.name} | Hassaan Iqbal`;
+  const description = project.line;
+  return {
+    title: project.name,
+    description,
+    openGraph: { type: "article", siteName: "Hassaan Iqbal", url: `/work/${slug}`, title, description, images: [{ url: "/og.png", width: 1200, height: 630, alt: title }] },
+  };
 }
 
 export default async function Work({ params }: Props) {
